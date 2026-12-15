@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your job page</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Your job page">
+<meta property="og:description" content="See progress, photos and anything waiting on you. Reply in one tap.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1F5F5B">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#F6F5F2;--card:#fff;--card2:#F0EEE9;--ink:#17222A;--soft:#5D6970;--line:#E4E1DA;--brand:#1F5F5B;--brand-ink:#fff;--brand-soft:#E3EFEC;--need:#D9731A;--need-soft:#FCEBDD;--good:#2D7A4E;--good-soft:#E1F1E7}
+@media (prefers-color-scheme:dark){:root{--bg:#11181C;--card:#1A2328;--card2:#222D33;--ink:#EDF2F3;--soft:#A3B0B6;--line:#2C383F;--brand:#62B5AB;--brand-ink:#0C1416;--brand-soft:#1D3533;--need:#F29A4A;--need-soft:#3A2818;--good:#6CC596;--good-soft:#1B3226}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:110px;overflow-wrap:anywhere}
+main{max-width:640px;margin:0 auto;padding:16px}
+svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+h1{font-size:1.5rem;line-height:1.2;margin:10px 0 2px}
+h2{font-size:1.15rem;margin:22px 0 10px}
+.soft{color:var(--soft)}.small{font-size:.86rem}.tiny{font-size:.78rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.need-card{border-color:var(--need);box-shadow:0 0 0 3px var(--need-soft)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.chipx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center}
+.chipx b{display:block;font-size:1.35rem}.chipx span{font-size:.78rem;color:var(--soft);font-weight:650}
+.chipx.hot{background:var(--need-soft);border-color:transparent}.chipx.hot b{color:var(--need)}
+button,.btn{font:inherit;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1;min-width:0}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:12px}
+.btns button{padding:0 6px;font-size:.95rem}
+.on{outline:3px solid var(--brand);outline-offset:1px}
+textarea,input{font:inherit;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;margin-top:8px}
+textarea{min-height:90px}
+.li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.li:last-child{border-bottom:none}
+.tick{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.tick.done{background:var(--good);border-color:var(--good);color:#fff}
+.tick svg.i{width:1em;height:1em;stroke-width:3}
+.next{background:var(--brand-soft);border-radius:12px;margin:0 -8px;padding:10px 8px;border-bottom-color:transparent}
+.done-t{color:var(--soft);text-decoration:line-through}
+.pill{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--card2);color:var(--soft);white-space:nowrap}
+.pill.need{background:var(--need-soft);color:var(--need)}.pill.good{background:var(--good-soft);color:var(--good)}
+blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--brand);background:var(--card2);border-radius:0 14px 14px 0}
+blockquote.them{border-left-color:var(--need)}
+blockquote .who{font-size:.76rem;font-weight:700;color:var(--soft)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumbs a,.thumbs div{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--card2);display:block;position:relative}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;min-height:32px;width:32px;padding:0;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}td.r{text-align:right;white-space:nowrap;padding-left:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 16px;margin:12px 0}
+summary{min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.sendbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;z-index:20;animation:rise .2s ease-out}
+.sendbar .in{max-width:640px;width:100%;display:flex;gap:10px;align-items:center}
+@media (min-width:900px){.sendbar{left:auto;right:24px;bottom:24px;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.18);width:420px}}
+.msg{padding:14px;border-radius:16px;background:var(--good-soft);color:var(--good);font-weight:650;margin:12px 0}
+.err{background:var(--need-soft);color:var(--need)}
+@keyframes rise{from{transform:translateY(20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><p class="soft">Loading your job...</p></main>
+<div id="bar"></div>
+<input type="file" id="pick" accept="image/*" multiple hidden>
+<script>
+'use strict';
+/* Build IT share page. Set API to your Supabase function address before publishing. */
+const API='https://cdlzsnmkgnjohtmjgryl.supabase.co/functions/v1/share';  // e.g. https://xxxx.supabase.co/functions/v1/share
+const IC={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',camera:'<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l2-3h6l2 3h2.5A1.5 1.5 0 0 1 21 8.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="12" cy="13" r="3.5"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',nav:'<path d="M3 11l18-8-8 18-2-8z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',plus:'<path d="M12 5v14M5 12h14"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(Math.round((+n||0)*100)/100).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=s=>{if(!s)return'';const d=new Date(String(s).slice(0,10)+'T00:00');return isNaN(d)?'':`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const token=location.hash.slice(1);
+let P=null,photos=[],sent=[],draft=[],att=[],flash='';
+
+const DEMO={client:{role:'client',biz:{name:'Lawton Building Co',phone:'0400 111 222'},client:{name:'Sam Taylor'},job:{no:'1001',title:'Kitchen reno',address:'12 Main St, Point Cook VIC 3030'},
+  lines:[{desc:'Carpentry and install',qty:38,unit:85,gst:true,total:3230},{desc:'Laminate benchtop',qty:1,unit:1380,gst:true,total:1380}],totals:{ex:4610,gst:461,inc:5071},quote:{status:'accepted'},
+  extras:[{id:'x1',desc:'Move pendant light 30cm left',inc:242,status:'waiting'}],invoices:[{no:'INV-0001',inc:507.1,due:'2026-11-22',paid:true},{no:'INV-0002',inc:2028.4,due:'2026-12-05',paid:false}],
+  progress:[{name:'Measure and design sign-off',done:true,milestone:true,duration:1},{name:'Strip out old kitchen',done:true,duration:2},{name:'Install cabinets',done:false},{name:'Benchtops',done:false,milestone:true,duration:2},{name:'Splashback tiling',done:false,duration:2},{name:'Clean and handover',done:false,milestone:true,duration:1}],totalDays:17,
+  thread:[{by:'builder',name:'Lawton Building Co',text:'Cabinets are in. Benchtop template booked for Thursday.',at:'2026-12-14T09:00:00'},{by:'client',name:'Sam Taylor',text:'Looks great! Can we move the pendant light 30cm left?',at:'2026-12-15T08:00:00'}],otherJobs:[{ref:'1004',title:'Side fence repair'}]},
+ subbie:{role:'subbie',biz:{name:'Lawton Building Co',phone:'0400 111 222'},person:{name:'Dave Rossi'},job:{no:'1001',title:'Kitchen reno',address:'12 Main St, Point Cook VIC 3030'},tasks:[{ref:'t1',name:'Electrical rough-in',date:'2026-12-16',duration:1,status:'accepted'},{ref:'t2',name:'Electrical fit-off',date:'2026-12-22',duration:1,status:'sent'}],thread:[{by:'builder',name:'Lawton Building Co',text:'Power to the island please, plans on site.',at:'2026-12-14T09:00:00'}]}};
+
+async function load(){if(token.startsWith('demo')){P=DEMO[token==='demo-subbie'?'subbie':'client'];return render()}
+  if(!API||!token)return fail('This link is not set up yet. Ask your builder to send it again.');
+  try{const r=await fetch(API+'?t='+encodeURIComponent(token));if(!r.ok)throw 0;const d=await r.json();P=d.payload;photos=d.photos||[];sent=d.replies||[];render()}catch(e){fail("We couldn't open this job. Check your connection, or ask your builder for a new link.")}}
+function fail(t){$('#app').innerHTML=`<div class="card"><p>${esc(t)}</p></div>`}
+const has=(k,ref)=>sent.some(s=>s.kind===k&&(s.ref||'')===(ref||''))||draft.some(s=>s.kind===k&&(s.ref||'')===(ref||''));
+
+function render(){const b=P.biz,cl=P.role==='client';document.title=(P.job.title||'Your job')+' with '+b.name;
+  const waiting=cl?((P.quote&&P.quote.status==='open'&&!has('quote_yes')?1:0)+(P.extras||[]).filter(x=>x.status==='waiting'&&!has('extra_yes',x.id)&&!has('extra_no',x.id)).length):(P.tasks||[]).filter(t=>t.status==='sent'&&!has('sub_yes',t.ref)).length;
+  const od=cl?(P.invoices||[]).filter(i=>!i.paid&&i.due&&i.due<today()):[];
+  let o=`<div class="top"><div class="logo">${b.logo?`<img src="${esc(b.logo)}" alt="">`:esc((b.name||'B')[0])}</div><div class="grow"><b>${esc(b.name)}</b><div class="soft small">${cl?'Your job page':'Job for '+esc(P.person.name)}</div></div></div>
+  <h1>${esc(P.job.title)}</h1><div class="soft">Job ${esc(P.job.no)} · ${esc(P.job.address)}</div>
+  <div class="btns">${b.phone?`<a class="btn" href="tel:${esc(String(b.phone).replace(/[^\d+]/g,''))}">${ic('phone')}Call ${esc(String(b.name).split(' ')[0])}</a>`:''}${!cl&&P.job.address?`<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(P.job.address)}" target="_blank" rel="noopener">${ic('nav')}Navigate</a>`:''}</div>
+  <div class="chips"><div class="chipx ${waiting?'hot':''}"><b>${waiting}</b><span>Open</span></div><div class="chipx ${od.length?'hot':''}"><b>${od.length}</b><span>Overdue</span></div><div class="chipx"><b>${sent.length}</b><span>Replied</span></div></div>`;
+  if(flash)o+=`<div class="msg ${flash.startsWith('!')?'err':''}">${esc(flash.replace(/^!/,''))}</div>`;
+  o+=cl?clientBody(od):subbieBody();
+  o+=`<h2>Notes</h2>${(P.thread||[]).length?(P.thread||[]).map(n=>`<blockquote class="${n.by==='builder'?'':'them'}"><div class="who">${esc(n.name)} · ${esc(fmt(n.at))}</div>${esc(n.text)}</blockquote>`).join(''):'<p class="soft small">No notes yet.</p>'}`;
+  if(photos.length)o+=`<h2>Photos</h2><div class="thumbs">${photos.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="Job photo" loading="lazy"></a>`).join('')}</div>`;
+  o+=`<details ${draft.some(d=>d.kind==='request'||d.kind==='note')?'open':''}><summary>${ic('plus')}${cl?'Ask for something or add a note':'Add a note or photos'}</summary>
+   <textarea id="ask" placeholder="${cl?'What would you like? Add as much detail as you like.':'Anything the builder should know?'}"></textarea>
+   ${cl&&(P.otherJobs||[]).length?`<label class="small soft" style="display:block;margin-top:10px">This is about</label><select id="askJob" style="font:inherit;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;margin-top:6px"><option value="">This job</option>${P.otherJobs.map(j=>`<option value="${esc(j.ref)}">Job ${esc(j.ref)}: ${esc(j.title)}</option>`).join('')}<option value="new">Something new</option></select>`:''}
+   <div class="thumbs" style="margin-top:10px">${att.map((a,i)=>`<div><img src="${a}" alt=""><button data-a="unatt" data-i="${i}" aria-label="Remove">${ic('x')}</button></div>`).join('')}</div>
+   <div class="btns" style="margin-bottom:12px"><button data-a="photo" ${att.length>=4?'disabled':''}>${ic('camera')}Photos (${att.length}/4)</button>${cl?`<button data-a="addReq" data-k="request">Add request</button>`:''}<button data-a="addReq" data-k="note">Add note</button></div></details>`;
+  o+=`<p class="soft tiny" style="text-align:center;margin-top:24px">Private page for ${esc(cl?P.client.name:P.person.name)}. Please don't share the link. Your replies go to ${esc(b.name)} to review.</p>`;
+  $('#app').innerHTML=o;renderBar()}
+function clientBody(od){let o='';
+  od.forEach(i=>{o+=`<div class="card need-card"><div class="row"><div class="grow"><b>${money(i.inc)} overdue</b><div class="soft small">${esc(i.no)} · was due ${esc(fmt(i.due))}</div></div><span class="pill need">Overdue</span></div></div>`});
+  if(P.quote&&P.quote.status==='open'){const done=has('quote_yes');o+=`<div class="card ${done?'':'need-card'}"><div class="row"><div class="grow"><b>Your quote</b><div class="soft small">${(P.lines||[]).length} items</div></div><b>${money(P.totals.inc)}</b></div>
+    <table style="margin-top:8px">${(P.lines||[]).map(l=>`<tr><td>${esc(l.desc)}</td><td class="r">${money(l.total)}</td></tr>`).join('')}<tr><td>GST</td><td class="r">${money(P.totals.gst)}</td></tr></table>
+    ${done?`<p class="pill good" style="margin-top:10px">Accepted. Waiting on ${esc(P.biz.name)}</p>`:`<div class="btns"><button class="primary" data-a="stage" data-k="quote_yes">${ic('check')}Accept quote</button><button data-a="question">${ic('chat')}Ask a question</button></div>`}</div>`}
+  (P.extras||[]).filter(x=>x.status==='waiting').forEach(x=>{const y=has('extra_yes',x.id),n=has('extra_no',x.id);o+=`<div class="card ${y||n?'':'need-card'}"><div class="soft tiny" style="font-weight:700">EXTRA WORK</div><div class="row"><div class="grow"><b>${esc(x.desc)}</b></div><b>${money(x.inc)}</b></div>
+    ${y||n?`<p class="pill ${y?'good':''}" style="margin-top:10px">${y?'You said yes':'You said no'}</p>`:`<div class="btns"><button class="primary" data-a="stage" data-k="extra_yes" data-r="${esc(x.id)}">Approve</button><button data-a="decline" data-r="${esc(x.id)}">No thanks</button></div><div id="why-${esc(x.id)}"></div>`}</div>`});
+  if(P.progress){const nx=P.progress.findIndex(t=>!t.done);o+=`<h2>Progress</h2><div class="card">${P.progress.map((t,i)=>`<div class="li ${i===nx?'next':''}"><span class="tick ${t.done?'done':''}">${t.done?ic('check'):''}</span><div class="grow"><div class="${t.done?'done-t':''}" style="font-weight:650">${esc(t.name)}</div>${i===nx||'duration' in t?`<div class="soft small">${i===nx?'Up next':''}${i===nx&&'duration' in t?' · ':''}${'duration' in t?t.duration+' day'+(t.duration==1?'':'s'):''}</div>`:''}</div></div>`).join('')}<p class="soft small">About ${esc(P.totalDays)} working days in total. Weather and supply can change timing.</p></div>`}
+  if((P.invoices||[]).length)o+=`<h2>Invoices</h2><div class="card">${P.invoices.map(i=>`<div class="li"><div class="grow"><b>${esc(i.no)}</b><div class="soft small">${money(i.inc)} · due ${esc(fmt(i.due))}</div></div><span class="pill ${i.paid?'good':i.due<today()?'need':''}">${i.paid?'Paid':i.due<today()?'Overdue':'Due'}</span></div>`).join('')}</div>`;
+  return o}
+function subbieBody(){return `<h2>Your work</h2>${(P.tasks||[]).map(t=>{const a=has('sub_yes',t.ref)||t.status==='accepted',n=has('sub_no',t.ref),d=has('sub_done',t.ref)||['done','approved'].includes(t.status);
+  return `<div class="card ${!a&&!n&&!d?'need-card':''}"><div class="row"><div class="grow"><b>${esc(t.name)}</b><div class="soft small">${t.date?esc(fmt(t.date))+' · ':''}${t.duration} day${t.duration==1?'':'s'}</div></div><span class="pill ${d?'good':a?'good':n?'':'need'}">${d?'Done':a?'Accepted':n?"Can't do it":'Waiting on you'}</span></div>
+  ${d?'':a?`<div class="btns"><button class="primary" data-a="stage" data-k="sub_done" data-r="${esc(t.ref)}">${ic('check')}Mark done</button><button data-a="newdate" data-r="${esc(t.ref)}">${ic('cal')}New date</button></div>`:n?'':`<div class="btns"><button class="primary" data-a="stage" data-k="sub_yes" data-r="${esc(t.ref)}">${ic('check')}Accept</button><button data-a="decline2" data-r="${esc(t.ref)}">Can't do it</button><button data-a="newdate" data-r="${esc(t.ref)}">${ic('cal')}Date</button></div>`}<div id="extra-${esc(t.ref)}"></div></div>`}).join('')}`}
+function renderBar(){$('#bar').innerHTML=draft.length?`<div class="sendbar"><div class="in"><div class="grow"><b>${draft.length} answer${draft.length>1?'s':''} ready</b><div class="soft small">${att.length?att.length+' photo(s) · ':''}Not sent yet</div></div><button data-a="clear">Undo</button><button class="primary" data-a="send">${ic('send')}Send back</button></div></div>`:''}
+async function toJpeg(file){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8))};img.onerror=()=>res(null);img.src=u})}
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;flash='';
+  if(a==='stage'){draft.push({kind:el.dataset.k,ref:el.dataset.r||'',text:''});render()}
+  if(a==='decline'||a==='decline2'){const box=$(`#${a==='decline'?'why':'extra'}-${CSS.escape(el.dataset.r)}`);box.innerHTML=`<textarea id="r-${esc(el.dataset.r)}" placeholder="${a==='decline'?'Why not? (optional)':'Let them know why'}"></textarea><button class="primary" style="width:100%;margin-top:8px" data-a="declineOk" data-k="${a==='decline'?'extra_no':'sub_no'}" data-r="${esc(el.dataset.r)}">Save</button>`}
+  if(a==='declineOk'){draft.push({kind:el.dataset.k,ref:el.dataset.r,text:($('#r-'+CSS.escape(el.dataset.r))||{}).value||''});render()}
+  if(a==='newdate'){$('#extra-'+CSS.escape(el.dataset.r)).innerHTML=`<input type="date" id="d-${esc(el.dataset.r)}" min="${today()}"><button class="primary" style="width:100%;margin-top:8px" data-a="dateOk" data-r="${esc(el.dataset.r)}">Ask for this date</button>`}
+  if(a==='dateOk'){const v=$('#d-'+CSS.escape(el.dataset.r)).value;if(!v)return;draft.push({kind:'new_date',ref:el.dataset.r,date:v,text:''});render()}
+  if(a==='question'){const d=document.querySelector('details');d.open=true;$('#ask').focus()}
+  if(a==='photo')$('#pick').click();
+  if(a==='unatt'){att.splice(+el.dataset.i,1);render()}
+  if(a==='addReq'){const t=($('#ask')||{}).value||'';if(!t.trim()&&!att.length)return;const j=($('#askJob')||{}).value||'';draft.push({kind:el.dataset.k,ref:j,text:(j==='new'?'New job: ':'')+t.trim()});render()}
+  if(a==='clear'){draft.pop();render()}
+  if(a==='send'){el.disabled=true;el.textContent='Sending...';try{if(token.startsWith('demo')){await new Promise(r=>setTimeout(r,400))}else{for(let i=0;i<draft.length;i++){const d=draft[i];const body=Object.assign({action:'reply',t:token},d);if(i===draft.length-1&&att.length)body.photos=att;const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0}}
+    sent=sent.concat(draft.map(d=>({kind:d.kind,ref:d.ref})));draft=[];att=[];flash='Sent. '+P.biz.name+' will review it soon.'}catch(err){flash="!That didn't send. Check your connection and try again."}render();window.scrollTo({top:0,behavior:'smooth'})}});
+$('#pick').addEventListener('change',async e=>{for(const f of [...e.target.files].slice(0,4-att.length)){const u=await toJpeg(f);if(u)att.push(u)}e.target.value='';if(att.length&&!draft.length)draft.push({kind:'note',ref:'',text:''});render()});
+load();
+</script>
+</body>
+</html>
